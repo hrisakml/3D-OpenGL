@@ -7,7 +7,7 @@ find_package(glfw3 REQUIRED)
 find_package(GLEW REQUIRED)
 find_package(glm REQUIRED)
 
-add_executable(app main.cpp 
+add_executable(app src/main.cpp 
                 src/glad.c 
                 src/image.cpp
                 src/shader.cpp
