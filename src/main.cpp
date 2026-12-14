@@ -24,7 +24,7 @@ float lastX = 400, lastY = 300;
 float yaw = -90.0f;
 float pitch = 0.0f;
 
-unsigned int WIDTH = 800, HEIGHT = 600;
+unsigned int WIDTH = 1000, HEIGHT = 600;
 
 Camera camera;
 
@@ -51,18 +51,10 @@ int main(){
         return -1;
     }
 
-    //--Build and compile shader program--
-    Shader shaders("../shader/vshader.vs", "../shader/fshader.fs");
-    shaders.use();
+    glm::vec3 lightPos(1.2f, 1.0f, 2.0f);
 
     //Block
     Block block;
-
-    //Lightning
-
-    glEnable(GL_DEPTH_TEST);
-    glCullFace(GL_BACK);
-    glFrontFace(GL_CW);
 
     // Render Loop
     while(!glfwWindowShouldClose(window)){
@@ -72,16 +64,10 @@ int main(){
         deltaTime = timeValue - lastFrame;
         lastFrame = timeValue;
 
-        glClearColor(0.0f, 0.0f, 0.1f, 1.0f);
+        glClearColor(0.0f, 0.0f, 0.05f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-        shaders.use();
-
-        const float radius = 10.f;
-        float camX = sin(timeValue) * radius;
-        float camZ = cos(timeValue) * radius;
-
-        block.render(timeValue, camera, shaders, WIDTH, HEIGHT);
+        block.render(timeValue, camera, WIDTH, HEIGHT);
 
         //Check and call events and swap the buffers
         glfwSwapBuffers(window);
