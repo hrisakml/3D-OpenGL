@@ -25,6 +25,8 @@ public:
     float Sensitivity = 0.15f;
     float cameraSpeed;
 
+    const int SPEED = 7;
+
     Camera();
 
     void processKeyboard(Camera_Movement direction, float deltaTime);

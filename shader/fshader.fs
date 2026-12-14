@@ -12,5 +12,5 @@ uniform float uTime;
 void main(){
     float sinTime = (sin(uTime) + 1) / 2;
     vec4 color = vec4(ourColor, 1.0);
-    FragColor = mix(texture(texture1, TexCoord), texture(texture2, TexCoord), 1);
+    FragColor = texture(texture1, TexCoord);
 }

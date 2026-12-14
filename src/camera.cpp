@@ -5,7 +5,7 @@ Camera::Camera(){
 }
 
 void Camera::processKeyboard(Camera_Movement direction, float deltaTime){
-    cameraSpeed = 5 * deltaTime;
+    cameraSpeed = SPEED * deltaTime;
     if (direction == FOWARD){
         cameraPos += cameraSpeed * cameraFront;
     }

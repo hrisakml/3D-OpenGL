@@ -44,10 +44,8 @@ int main(){
 
     glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
     glfwSetCursorPosCallback(window, mouseCallback);
-
     glfwMakeContextCurrent(window);
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
-
     if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)){
         std::cout<<"Failed to initialize GLAD"<<std::endl;
         return -1;
@@ -60,15 +58,7 @@ int main(){
     //Block
     Block block;
 
-    //Textures
-    stbi_set_flip_vertically_on_load(true);
-    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
-    Texture texture;
-    unsigned int texture1, texture2;
-    texture1 = texture.genTexture("../image.jpg");
-    texture2 = texture.genTexture("../dirt.png");
-    glUniform1i(glGetUniformLocation(shaders.ID, "texture1"), 0);
-    glUniform1i(glGetUniformLocation(shaders.ID, "texture2"), 1);
+    //Lightning
 
     glEnable(GL_DEPTH_TEST);
     glCullFace(GL_BACK);
@@ -86,10 +76,6 @@ int main(){
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         shaders.use();
-        glActiveTexture(GL_TEXTURE0);
-        glBindTexture(GL_TEXTURE_2D, texture1);
-        glActiveTexture(GL_TEXTURE1);
-        glBindTexture(GL_TEXTURE_2D, texture2);
 
         const float radius = 10.f;
         float camX = sin(timeValue) * radius;
